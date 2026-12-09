@@ -1,0 +1,196 @@
+﻿@model List<El_project.Models.Home>
+
+@{
+    ViewData["Title"] = "MediCare | Pharma Store";
+}
+
+<link rel="stylesheet" href="~/css/pharma.css" asp-append-version="true" />
+
+<div class="pharma-page">
+
+    <!-- Navbar -->
+    <header class="navbar">
+        <a href="#" class="brand">
+            <span class="brand-icon">✚</span>
+            <span>Pharma<span>Go</span></span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="#home" class="active">Home</a>
+            <a href="#products">Products</a>
+            <a href="#categories">Categories</a>
+            <a href="#about">About</a>
+        </nav>
+
+        <div class="nav-actions">
+            <button class="cart-button" id="cartButton">
+                <span>🛒</span>
+                <span>Cart</span>
+                <span class="cart-count" id="cartCount">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <span class="eyebrow">YOUR HEALTH, OUR PRIORITY</span>
+            <h1>Healthcare products<br />you can <span>trust.</span></h1>
+            <p>
+                Discover quality healthcare essentials and pharmaceutical
+                products, all in one convenient place.
+            </p>
+
+            <div class="hero-actions">
+                <a href="#products" class="primary-btn">Explore Products →</a>
+                <a href="#categories" class="secondary-btn">Browse Categories</a>
+            </div>
+
+            <div class="hero-stats">
+                <div>
+                    <strong>500+</strong>
+                    <span>Products</span>
+                </div>
+                <div>
+                    <strong>50+</strong>
+                    <span>Brands</span>
+                </div>
+                <div>
+                    <strong>24/7</strong>
+                    <span>Support</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <div class="hero-circle"></div>
+            <div class="hero-card">
+                <div class="hero-product-icon">✚</div>
+                <span>Healthcare Essentials</span>
+                <strong>Care starts here.</strong>
+                <div class="hero-decoration">✦</div>
+            </div>
+            <div class="floating-note">
+                <span>✓</span>
+                Quality essentials
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="section categories-section" id="categories">
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">EXPLORE OUR COLLECTION</span>
+                <h2>Shop by category</h2>
+            </div>
+            <span class="subheading">Find what you need, faster.</span>
+        </div>
+
+        <div class="category-grid">
+            <button class="category-card selected" data-filter="all">
+                <span class="category-icon blue">✚</span>
+                <strong>All Products</strong>
+                <small>Everything you need</small>
+            </button>
+
+            <button class="category-card" data-filter="vitamins">
+                <span class="category-icon orange">☀</span>
+                <strong>Vitamins</strong>
+                <small>Daily supplements</small>
+            </button>
+
+            <button class="category-card" data-filter="personal-care">
+                <span class="category-icon green">♡</span>
+                <strong>Personal Care</strong>
+                <small>Everyday essentials</small>
+            </button>
+
+            <button class="category-card" data-filter="medical">
+                <span class="category-icon purple">⚕</span>
+                <strong>Medical Devices</strong>
+                <small>Health monitoring</small>
+            </button>
+        </div>
+    </section>
+
+    <!-- Products -->
+    <section class="section products-section" id="products">
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">OUR PRODUCTS</span>
+                <h2>Featured products</h2>
+                <p class="subheading">Carefully selected healthcare essentials.</p>
+            </div>
+            <span class="product-total" id="productTotal">@Model.Count Products</span>
+        </div>
+
+        <div class="product-toolbar">
+            <div class="search-box">
+                <span>⌕</span>
+                <input type="search" id="productSearch"
+                       placeholder="Search products..." />
+            </div>
+
+            <select id="sortProducts" class="sort-select">
+                <option value="default">Sort by: Featured</option>
+                <option value="low">Price: Low to High</option>
+                <option value="high">Price: High to Low</option>
+            </select>
+        </div>
+
+        <div class="products-grid" id="productsGrid">
+            @foreach (var item in Model)
+            {
+                <article class="product-card" data-category="@item.CategorySlug"
+                         data-name="@item.Name" data-price="@item.Price.ToString("0.00")">
+                    <div class="product-image @item.ImageBgClass">
+                        @if (!string.IsNullOrEmpty(item.BadgeText))
+                        {
+                            <span class="product-badge @item.BadgeClass">@item.BadgeText</span>
+                        }
+                        @Html.Raw(item.ArtHtml)
+                        <button class="quick-view" aria-label="@item.Name">↗</button>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">@item.CategoryDisplay</span>
+                        <h3>@item.Name</h3>
+                        <div class="product-rating">@item.Stars <span>(@item.ReviewsCount reviews)</span></div>
+                        <div class="product-bottom">
+                            <strong>$@item.Price.ToString("0.00")</strong>
+                            <button class="add-cart" data-name="@item.Name">+</button>
+                        </div>
+                    </div>
+                </article>
+            }
+        </div>
+
+        <p class="empty-state" id="emptyState" hidden>
+            No products found. Try another search.
+        </p>
+    </section>
+
+    <!-- Trust Banner -->
+    <section class="trust-banner" id="about">
+        <div class="trust-icon">✚</div>
+        <div>
+            <span class="eyebrow">MEDICARE PROMISE</span>
+            <h2>Your health deserves thoughtful care.</h2>
+            <p>Quality products, transparent information, and a better shopping experience.</p>
+        </div>
+        <a href="#products" class="trust-link">Explore Collection →</a>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <a href="#home" class="brand">
+            <span class="brand-icon">✚</span>
+            <span>Pharma<span>Go</span></span>
+        </a>
+        <p>© 2026 PharmaGo. All rights reserved.</p>
+        <span>Healthcare made simpler.</span>
+    </footer>
+
+</div>
+
+<script src="~/js/pharma.js" asp-append-version="true"></script>
